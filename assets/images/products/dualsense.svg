@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="DualSense Controller"><rect width="400" height="300" rx="14" fill="#E8E0D5"/>
+    <path d="M120 130 Q120 100 160 100 L240 100 Q280 100 280 130 L290 180 Q290 215 260 215 Q240 215 230 195 L170 195 Q160 215 140 215 Q110 215 110 180 Z" fill="#0F1B36"/>
+    <path d="M120 130 Q120 100 160 100 L240 100 Q280 100 280 130 L290 180 Q290 215 260 215 Q240 215 230 195 L170 195 Q160 215 140 215 Q110 215 110 180 Z" fill="none" stroke="#000" stroke-opacity="0.15"/>
+    <circle cx="150" cy="150" r="9" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="150" cy="150" r="3" fill="#000" opacity="0.3"/>
+    <circle cx="250" cy="160" r="9" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="250" cy="160" r="3" fill="#000" opacity="0.3"/>
+    <circle cx="200" cy="135" r="5" fill="#D87355"/>
+    <circle cx="218" cy="150" r="4" fill="#8B865C"/>
+    <circle cx="182" cy="150" r="4" fill="#8B865C"/>
+    <circle cx="200" cy="165" r="4" fill="#8B865C"/>
+    <text x="200" y="255" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F1B36">DUALSENSE</text>
+    </svg>

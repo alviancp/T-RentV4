@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="PlayStation console">
+  <rect x="0" y="0" width="120" height="120" rx="16" fill="#E8E0D5"/>
+  <rect x="20" y="55" width="80" height="35" rx="6" fill="#0F1B36"/>
+  <rect x="28" y="62" width="64" height="6" rx="3" fill="#2A3A5C"/>
+  <circle cx="35" cy="82" r="3" fill="#D87355"/>
+  <circle cx="48" cy="82" r="3" fill="#8B865C"/>
+  <rect x="40" y="40" width="40" height="18" rx="4" fill="#F5F0E8" stroke="#0F1B36" stroke-width="2"/>
+  <rect x="48" y="46" width="24" height="6" rx="2" fill="#8B865C"/>
+</svg>

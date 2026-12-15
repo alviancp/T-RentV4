@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-Rent Admin — Dashboard Manajemen Rental</title>
+  <meta name="description" content="Dashboard admin T-Rent untuk mengelola produk, blog, pengaturan bisnis, dan harga rental PlayStation.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0F1B36">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-body">
+
+  <!-- ============ LOGIN ============ -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <img src="assets/images/logo-icon.svg" alt="T-Rent" class="login-logo" width="64" height="64">
+      <h1>Admin T-Rent</h1>
+      <p class="subtitle">Masuk untuk mengelola rental PlayStation</p>
+
+      <div class="login-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        <span>Sistem login ini hanya untuk demo. Data autentikasi disimpan di browser dan tidak aman untuk penggunaan bisnis sebenarnya.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label for="loginUser">Username</label>
+          <div class="input-with-icon">
+            <input type="text" id="loginUser" autocomplete="username" placeholder="admin" required>
+          </div>
+          <div class="field-error" id="errUser"></div>
+        </div>
+        <div class="login-field">
+          <label for="loginPass">Password</label>
+          <div class="input-with-icon">
+            <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="toggle-pass" id="togglePass" aria-label="Tampilkan password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="errPass"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Masuk ke Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        Demo credentials: <code>admin</code> / <code>admin123</code>
+      </div>
+
+      <p style="text-align:center; margin-top: 18px;">
+        <a href="index.html" style="color: var(--text-muted); font-size: 0.86rem;">← Kembali ke website</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN APP ============ -->
+  <div class="admin-app" id="adminApp">
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">
+          <img src="assets/images/logo-light.svg" alt="T-Rent" class="sidebar-logo">
+          <div class="sidebar-brand-text">
+            <strong>Admin Panel</strong>
+            <span>Dashboard v1.0</span>
+          </div>
+        </div>
+        <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Lipat sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi admin">
+        <a href="#" class="sidebar-link active" data-panel="dashboard" data-title="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-link" data-panel="products" data-title="Kelola Produk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>Kelola Produk</span>
+        </a>
+        <a href="#" class="sidebar-link" data-panel="blog" data-title="Kelola Blog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Kelola Blog</span>
+        </a>
+        <a href="#" class="sidebar-link" data-panel="business" data-title="Pengaturan Bisnis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          <span>Pengaturan Bisnis</span>
+        </a>
+        <a href="#" class="sidebar-link" data-panel="pricing" data-title="Pengaturan Harga">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><path d="M7 7h.01"/></svg>
+          <span>Pengaturan Harga</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link sidebar-link-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+          <span>Lihat Website</span>
+        </a>
+        <a href="#" class="sidebar-link sidebar-link-sm" id="resetBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16M3 21v-5h5"/></svg>
+          <span>Reset Data Demo</span>
+        </a>
+        <a href="#" class="sidebar-link sidebar-link-sm danger" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="admin-main">
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="topbar-titles">
+            <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+              <span class="crumb">Admin</span>
+              <span class="crumb-sep">/</span>
+              <span class="crumb current" id="breadcrumbCurrent">Dashboard</span>
+            </nav>
+            <h1 class="admin-page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-meta">
+            <span class="welcome-msg">Selamat datang, <strong>Admin!</strong></span>
+            <span class="current-date" id="currentDate"></span>
+          </div>
+          <div class="user-chip">
+            <div class="avatar">A</div>
+            <span class="user-label">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <!-- ============ DASHBOARD PANEL ============ -->
+        <section class="admin-panel active" id="panel-dashboard">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Selamat Datang di T-Rent Dashboard</h2>
+              <p class="page-subtitle">Kelola bisnis rental PlayStation kamu dengan lebih mudah.</p>
+            </div>
+            <a href="index.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+              Lihat Website
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+              <div class="stat-body">
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Produk</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              <div class="stat-body">
+                <div class="stat-value" id="statAvailable">0</div>
+                <div class="stat-label">Unit Tersedia</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+              <div class="stat-body">
+                <div class="stat-value" id="statRented">0</div>
+                <div class="stat-label">Sedang Disewa</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-terracotta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+              <div class="stat-body">
+                <div class="stat-value" id="statBlog">0</div>
+                <div class="stat-label">Total Artikel</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two column: product summary + activity -->
+          <div class="dashboard-cols">
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Ringkasan Produk</h3>
+                <button class="btn btn-outline btn-sm" id="viewAllProductsBtn">Lihat Semua Produk</button>
+              </div>
+              <div class="admin-card-body flush">
+                <div style="overflow-x: auto;">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga/Hari</th>
+                        <th>Stok</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboardProductsTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Aktivitas Terbaru</h3>
+              </div>
+              <div class="admin-card-body">
+                <ul class="activity-list" id="activityList"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PRODUCTS PANEL ============ -->
+        <section class="admin-panel" id="panel-products">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Kelola Produk</h2>
+              <p class="page-subtitle">Tambah, edit, atau hapus produk rental PlayStation.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="addProductBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Produk
+            </button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div class="admin-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input type="search" id="productSearchInput" placeholder="Cari produk..." aria-label="Cari produk">
+              </div>
+              <select class="admin-select" id="productCategoryFilter" aria-label="Filter kategori">
+                <option value="all">Semua Kategori</option>
+                <option value="ps5">PS5</option>
+                <option value="ps4">PS4</option>
+                <option value="ps3">PS3</option>
+                <option value="controller">Controller</option>
+                <option value="game">Game</option>
+              </select>
+              <select class="admin-select" id="productStatusFilter" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="available">Tersedia</option>
+                <option value="limited">Stok Terbatas</option>
+                <option value="rented">Sedang Disewa</option>
+              </select>
+            </div>
+            <div class="admin-card-body flush">
+              <div style="overflow-x: auto;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th class="hide-mobile">Kategori</th>
+                      <th>Harga/Hari</th>
+                      <th class="hide-mobile">Stok</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BLOG PANEL ============ -->
+        <section class="admin-panel" id="panel-blog">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Kelola Blog</h2>
+              <p class="page-subtitle">Tulis dan publikasikan berita atau promo terbaru.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="addBlogBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Artikel
+            </button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div class="admin-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                <input type="search" id="blogSearchInput" placeholder="Cari artikel..." aria-label="Cari artikel">
+              </div>
+              <select class="admin-select" id="blogStatusFilter" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+            <div class="admin-card-body flush">
+              <div style="overflow-x: auto;">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Judul</th>
+                      <th class="hide-mobile">Tanggal</th>
+                      <th>Status</th>
+                      <th class="hide-mobile">Ringkasan</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="blogTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BUSINESS SETTINGS PANEL ============ -->
+        <section class="admin-panel" id="panel-business">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Pengaturan Bisnis</h2>
+              <p class="page-subtitle">Informasi bisnis yang tampil di website publik.</p>
+            </div>
+          </div>
+          <div id="businessForm"></div>
+        </section>
+
+        <!-- ============ PRICING SETTINGS PANEL ============ -->
+        <section class="admin-panel" id="panel-pricing">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Pengaturan Harga</h2>
+              <p class="page-subtitle">Konfigurasi diskon durasi sewa dan biaya tambahan.</p>
+            </div>
+          </div>
+          <div id="pricingForm"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+  <div class="modal-overlay" id="productFormModal" role="dialog" aria-modal="true">
+    <div id="productFormBody"></div>
+  </div>
+
+  <div class="modal-overlay" id="blogFormModal" role="dialog" aria-modal="true">
+    <div id="blogFormBody"></div>
+  </div>
+
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
+    <div id="confirmModalBody"></div>
+  </div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

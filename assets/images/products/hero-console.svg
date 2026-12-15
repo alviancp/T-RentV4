@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Hero console"><rect width="400" height="300" rx="14" fill="#E8E0D5"/>
+        <rect x="130" y="80" width="140" height="180" rx="12" fill="#0F1B36"/>
+        <rect x="140" y="92" width="120" height="156" rx="8" fill="#0F1B36" stroke="#000" stroke-opacity="0.2"/>
+        <rect x="155" y="110" width="90" height="6" rx="3" fill="#D87355"/>
+        <circle cx="200" cy="160" r="18" fill="#FFFFFF" opacity="0.12"/>
+        <circle cx="200" cy="160" r="8" fill="#D87355"/>
+        <rect x="155" y="210" width="90" height="38" rx="5" fill="#000" opacity="0.3"/>
+        <rect x="165" y="220" width="70" height="18" rx="3" fill="#FFFFFF" opacity="0.18"/>
+        <path d="M120 200 Q120 175 150 175 L250 175 Q280 175 280 200 L288 235 Q288 258 268 258 Q255 258 248 245 L152 245 Q145 258 132 258 Q112 258 112 235 Z" fill="#D87355"/>
+        <circle cx="160" cy="210" r="7" fill="#F5F0E8"/>
+        <circle cx="160" cy="230" r="7" fill="#F5F0E8"/>
+        <circle cx="150" cy="220" r="7" fill="#F5F0E8"/>
+        <circle cx="170" cy="220" r="7" fill="#F5F0E8"/>
+        <circle cx="240" cy="215" r="7" fill="#0F1B36"/>
+        <circle cx="258" cy="225" r="6" fill="#8B865C"/>
+        <circle cx="222" cy="225" r="6" fill="#8B865C"/>
+    </svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Controller">
+  <rect x="0" y="0" width="120" height="120" rx="16" fill="#E8E0D5"/>
+  <path d="M30 50 Q30 40 42 40 L78 40 Q90 40 90 50 L92 75 Q92 88 82 88 Q74 88 70 80 L50 80 Q46 88 38 88 Q28 88 28 75 Z" fill="#0F1B36"/>
+  <circle cx="42" cy="60" r="4" fill="#F5F0E8"/>
+  <circle cx="42" cy="72" r="4" fill="#F5F0E8"/>
+  <circle cx="36" cy="66" r="4" fill="#F5F0E8"/>
+  <circle cx="48" cy="66" r="4" fill="#F5F0E8"/>
+  <circle cx="74" cy="58" r="5" fill="#D87355"/>
+  <circle cx="82" cy="66" r="4" fill="#8B865C"/>
+  <circle cx="66" cy="66" r="4" fill="#8B865C"/>
+</svg>
